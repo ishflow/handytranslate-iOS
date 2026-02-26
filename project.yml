@@ -1,0 +1,82 @@
+name: HandyTranslateiOS
+options:
+  bundleIdPrefix: com.handytranslate
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+packages:
+  Shared:
+    path: Shared
+
+targets:
+  HandyTranslateiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: Shared
+      - target: KeyboardExtension
+    info:
+      path: iOS/Info.plist
+    entitlements:
+      path: iOS/HandyTranslateiOS.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.handytranslate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.handytranslate.ios
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        SWIFT_VERSION: "5.9"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: Shared
+    info:
+      path: KeyboardExtension/Info.plist
+      properties:
+        CFBundleDisplayName: "HandyTranslate"
+        NSExtension:
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: "tr"
+            RequestsOpenAccess: true
+          NSExtensionPointIdentifier: "com.apple.keyboard-service"
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).KeyboardViewController"
+    entitlements:
+      path: KeyboardExtension/KeyboardExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.handytranslate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.handytranslate.ios.keyboard
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        SWIFT_VERSION: "5.9"
+
+schemes:
+  HandyTranslateiOS:
+    build:
+      targets:
+        HandyTranslateiOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
