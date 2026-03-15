@@ -54,6 +54,7 @@ class KeyboardViewController: UIInputViewController {
         statusLabel.font = .systemFont(ofSize: 15, weight: .semibold)
         statusLabel.textColor = .secondaryLabel
         statusLabel.text = "Translating..."
+        statusLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         container.addSubview(statusLabel)
 
         NSLayoutConstraint.activate([
@@ -63,10 +64,11 @@ class KeyboardViewController: UIInputViewController {
             globeButton.heightAnchor.constraint(equalToConstant: 44),
 
             spinner.centerYAnchor.constraint(equalTo: container.centerYAnchor),
-            spinner.centerXAnchor.constraint(equalTo: container.centerXAnchor, constant: -50),
+            spinner.leadingAnchor.constraint(equalTo: globeButton.trailingAnchor, constant: 12),
 
             statusLabel.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             statusLabel.leadingAnchor.constraint(equalTo: spinner.trailingAnchor, constant: 8),
+            statusLabel.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -12),
         ])
     }
 
